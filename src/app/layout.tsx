@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Netflix",
-  description: "A personalized Netflix-style app",
+  description: "Your personalized streaming platform since 2021.",
 };
 
 export default function RootLayout({
