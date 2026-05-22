@@ -40,7 +40,7 @@ export const content: SiteContent = {
     title: "OYE!",
     description:
       "5 years of dating you, 15 years of knowing you and an eternity to spend!",
-    src: "/videos/hero.mp4",
+    src: "https://res.cloudinary.com/dqfrutc79/video/upload/v1779415397/hero_l7rjzx.mp4",
     thumbnail: "/thumbnails/hero.jpg",
     year: 2024,
     duration: "1h 47m",
@@ -57,7 +57,7 @@ export const content: SiteContent = {
         {
           id: "t1",
           title: "OYE!",
-          src: "/videos/hero.mp4",
+          src: "https://res.cloudinary.com/dqfrutc79/video/upload/v1779415397/hero_l7rjzx.mp4",
           thumbnail: "/thumbnails/sample1.jpg",
         },
       ],
