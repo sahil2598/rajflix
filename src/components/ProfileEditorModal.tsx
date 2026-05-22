@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { Profile } from "@/lib/profiles";
+import { generateProfileAvatar } from "@/lib/profiles";
 
 type Props = {
   profile: Profile;
@@ -18,17 +19,30 @@ export default function ProfileEditorModal({
 }: Props) {
   const [name, setName] = useState(profile.name);
   const [avatar, setAvatar] = useState(profile.avatar);
+  const [customPhoto, setCustomPhoto] = useState(!profile.avatar.startsWith("data:image/svg+xml"));
 
   useEffect(() => {
     setName(profile.name);
     setAvatar(profile.avatar);
+    setCustomPhoto(!profile.avatar.startsWith("data:image/svg+xml"));
   }, [profile]);
+
+  function handleNameChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const newName = e.target.value;
+    setName(newName);
+    if (!customPhoto) {
+      setAvatar(generateProfileAvatar(newName || "?"));
+    }
+  }
 
   function handleFile(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
     const reader = new FileReader();
-    reader.onload = () => setAvatar(String(reader.result));
+    reader.onload = () => {
+      setAvatar(String(reader.result));
+      setCustomPhoto(true);
+    };
     reader.readAsDataURL(file);
   }
 
@@ -58,7 +72,7 @@ export default function ProfileEditorModal({
         <input
           type="text"
           value={name}
-          onChange={(e) => setName(e.target.value)}
+          onChange={handleNameChange}
           className="mb-6 w-full rounded bg-neutral-800 px-3 py-2 outline-none focus:ring-2 focus:ring-netflix"
           placeholder="Profile name"
         />

@@ -19,13 +19,13 @@ export default function VideoRow({ row }: Props) {
   }
 
   return (
-    <section className="relative my-6 group/row">
+    <section id={row.title} className="relative my-6 group/row">
       <h2 className="mb-2 px-6 sm:px-12 text-xl font-semibold text-white sm:text-2xl hover:text-neutral-300 transition-colors cursor-default">
         {row.title}
       </h2>
 
-      <div className="relative">
-        {/* Left arrow */}
+      <div className="relative px-12">
+        {/* Left arrow — sits over the left padding, never over tiles */}
         <button
           onClick={() => scrollBy(-1)}
           className="absolute left-0 top-0 bottom-0 z-10 w-12 flex items-center justify-center bg-black/50 opacity-0 group-hover/row:opacity-100 transition-opacity hover:bg-black/70 cursor-pointer"
@@ -38,14 +38,14 @@ export default function VideoRow({ row }: Props) {
 
         <div
           ref={scrollerRef}
-          className="no-scrollbar flex snap-x snap-mandatory gap-1 overflow-x-auto scroll-smooth px-12"
+          className="no-scrollbar flex snap-x snap-mandatory gap-1 overflow-x-auto scroll-smooth"
         >
           {row.items.map((item) => (
             <VideoTile key={item.id} item={item} />
           ))}
         </div>
 
-        {/* Right arrow */}
+        {/* Right arrow — sits over the right padding, never over tiles */}
         <button
           onClick={() => scrollBy(1)}
           className="absolute right-0 top-0 bottom-0 z-10 w-12 flex items-center justify-center bg-black/50 opacity-0 group-hover/row:opacity-100 transition-opacity hover:bg-black/70 cursor-pointer"

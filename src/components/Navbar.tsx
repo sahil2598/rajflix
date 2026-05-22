@@ -4,8 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { Profile } from "@/lib/profiles";
 import { clearActiveProfile } from "@/lib/profiles";
+import { content } from "@/config/content";
 
-const NAV_LINKS = ["Home", "Shows", "Movies", "New & Popular", "My List"];
+const NAV_LINKS = content.rows.map((r) => r.title);
 
 type Props = {
   profile: Profile;
@@ -50,13 +51,12 @@ export default function Navbar({ profile }: Props) {
     >
       {/* Left: logo + nav links */}
       <div className="flex items-center gap-8">
-        <span className="text-[#e50914] text-2xl font-black tracking-tight select-none">
-          NETFLIX
-        </span>
+        <img src="/logo.png" alt="Rajflix" className="h-14 w-auto object-contain" />
         <nav className="hidden md:flex items-center gap-5">
           {NAV_LINKS.map((link) => (
             <button
               key={link}
+              onClick={() => document.getElementById(link)?.scrollIntoView({ behavior: "smooth" })}
               className="text-sm text-neutral-300 hover:text-white transition-colors cursor-pointer"
             >
               {link}

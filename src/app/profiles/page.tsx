@@ -54,7 +54,7 @@ export default function ProfilesPage() {
           <div key={p.id} className="group flex flex-col items-center gap-3">
             <button
               onClick={() => select(p)}
-              className="relative h-32 w-32 overflow-hidden rounded transition sm:h-36 sm:w-36"
+              className="relative h-32 w-32 overflow-hidden rounded transition sm:h-36 sm:w-36 cursor-pointer"
               aria-label={p.name}
             >
               <img

@@ -79,7 +79,7 @@ export const content: SiteContent = {
         },
         {
           id: "om6",
-          title: "No Strings",
+          title: "No Strings Attached",
           src: "https://res.cloudinary.com/dqfrutc79/video/upload/v1779417668/nostrings.mp4",
           thumbnail: "/thumbnails/nostrings.jpeg",
         },
